@@ -285,6 +285,13 @@ def cert_mode_flags(status):
     raise ValueError(f"Certificate mode is not conclusive: {status}; manual analysis required")
 
 
+def sign_all_flag(tools):
+    text = (tools / "sign_mtk_cert.py").read_text(encoding="utf-8", errors="ignore")
+    if "add_argument" in text and "--all" not in text:
+        return []
+    return ["--all"]
+
+
 def detect_signing_mode(preloader, output_dir):
     require(preloader.stat().st_size <= 32 * 1024 * 1024, "Preloader exceeds detector size limit")
     original_hash = sha(preloader.read_bytes())
@@ -306,7 +313,7 @@ def detect_signing_mode(preloader, output_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=["yunluo", "peral", "xaga"], required=True)
+    parser.add_argument("--profile", choices=["yunluo", "peral", "xaga", "rubens"], required=True)
     parser.add_argument("--tee", type=Path, required=True)
     parser.add_argument("--lk", type=Path, required=True)
     parser.add_argument("--preloader", type=Path, help="matching preloader; required when signing")

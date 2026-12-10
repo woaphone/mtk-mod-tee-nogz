@@ -80,5 +80,31 @@
     "lk_stack": ["0x1a7a0", "0x1a7cc"],
     "lk_elcheck": ["0x39c8", "0x3a6c"],
     "lk_illegal": "0x3a18"
+  },
+  "rubens": {
+    "tee_sha256": "da3ce5fb5675686be7c0dd9fbe401c4d7e9e0585797f46cd4c9a1ff8fd54cf80",
+    "lk_sha256": "daadad7de07a27f29899879c7d963de6fe5e6ed01cd865acea758a2fbc4ab04c",
+    "pc_patch": "0x1ad9c",
+    "kernel_patch": "0x64a4",
+    "getter": "0xe5f8",
+    "getter_before": ["0xf00001a8", "0xb94f0908"],
+    "callback": "0xdf14",
+    "flag": "0x45f08",
+    "cold": ["0x1ad74", "0x1adf8"],
+    "cold_helpers": ["0xb6e8", "0xb700"],
+    "kernel": ["0x6454", "0x6538"],
+    "ep": "0x53930",
+    "kernel_args": "0x539e0",
+    "tag_parser": ["0x6688", "0x68e8"],
+    "args_getter": ["0xb7fc", "0xb858"],
+    "handoff_global": "0x53af0",
+    "lk_parser": ["0x14cac", "0x14d40"],
+    "lk_getter": "0x1e8a8",
+    "lk_callback": "0x1e8bc",
+    "lk_gate": "0x28d4",
+    "lk_skip": "0x2904",
+    "lk_stack": ["0x1a7a0", "0x1a7cc"],
+    "lk_elcheck": ["0x39c8", "0x3a6c"],
+    "lk_illegal": "0x3a18"
   }
 }
